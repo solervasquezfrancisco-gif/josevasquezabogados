@@ -3,13 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <meta
     name="description"
-    content="Estudio jurídico en Mendoza. Abogados para personas y empresas: derecho laboral, previsional, familia y sucesiones, amparos de salud, civil y empresarial."
+    content="Abogados en Mendoza para derecho laboral, daños y perjuicios, familia y sucesiones, amparos de salud y jubilaciones. Asesoramiento a personas y empresas."
   />
 
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -23,7 +20,7 @@
 
   <meta
     property="og:description"
-    content="Estudio jurídico en Mendoza. Asesoramiento legal claro, estratégico y personalizado en derecho civil, laboral, empresarial, previsional, familia, sucesiones y amparos."
+    content="José & Vasquez Abogados: estudio jurídico en Mendoza. Asesoramiento en derecho laboral, daños y perjuicios, familia, sucesiones, amparos y derecho previsional."
   />
 
   <meta property="og:type" content="website" />
@@ -33,7 +30,7 @@
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Abogados en Mendoza | José & Vasquez Abogados" />
-  <meta name="twitter:description" content="Estudio jurídico en Mendoza. Asesoramiento legal para personas, profesionales y empresas." />
+  <meta name="twitter:description" content="Estudio jurídico en Mendoza: laboral, daños y perjuicios, familia, sucesiones, amparos y previsional." />
 
   <title>Abogados en Mendoza | José & Vasquez Abogados</title>
 
@@ -45,6 +42,7 @@
     rel="stylesheet"
   >
 
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="/assets/styles.css" />
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
@@ -186,7 +184,7 @@
         "logo": "https://josevasquezabogados.com.ar/assets/logo-jv-header.png",
         "email": "abogadosjosevasquez@gmail.com",
         "telephone": ["+54 261 559 9687", "+54 261 654 3479"],
-        "description": "Estudio jurídico en Mendoza con asesoramiento para personas, profesionales y empresas en derecho civil, laboral, empresarial, previsional, amparos, familia, sucesiones, consumidores, seguros, contratos y cobranzas.",
+        "description": "Estudio jurídico en Mendoza. Asesoramiento en derecho laboral, daños y perjuicios, responsabilidad civil, familia, sucesiones, amparos de salud, derecho previsional, derecho empresarial, contratos y cobranzas.",
         "areaServed": {
           "@type": "AdministrativeArea",
           "name": "Mendoza, Argentina"
@@ -198,6 +196,8 @@
         },
         "serviceType": [
           "Derecho civil",
+          "Daños y perjuicios",
+          "Responsabilidad civil",
           "Derecho laboral",
           "Derecho empresarial",
           "Derecho previsional",
@@ -234,7 +234,7 @@
         "@id": "https://josevasquezabogados.com.ar/#webpage",
         "url": "https://josevasquezabogados.com.ar/",
         "name": "Abogados en Mendoza | José & Vasquez Abogados",
-        "description": "Estudio jurídico en Mendoza. Asesoramiento legal para personas, profesionales y empresas.",
+        "description": "Estudio jurídico en Mendoza. Abogados para asuntos laborales, daños y perjuicios, familia, sucesiones, amparos y derecho previsional.",
         "isPartOf": {
           "@id": "https://josevasquezabogados.com.ar/#website"
         },
@@ -260,6 +260,18 @@
       display: block;
       color: currentColor;
     }
+
+    /* Tarea SEO 1.2: consultas frecuentes del inicio, compatibles con el diseño existente */
+    .home-questions { padding: 100px 0; background: var(--paper); }
+    .home-questions .section-heading.centered { margin-bottom: 48px; }
+    .home-questions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .home-question { background: var(--white); border: 1px solid var(--line); padding: 30px; }
+    .home-question h3 { font-size: 28px; line-height: 1.12; margin: 0 0 16px; }
+    .home-question p { color: var(--ink-soft); font-size: 14px; margin: 0; }
+    .home-question a, .seo-inline-link { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+    .home-question a:hover, .seo-inline-link:hover { color: var(--gold); }
+    @media (max-width: 900px) { .home-questions-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .home-questions { padding: 76px 0; } .home-question { padding: 26px; } }
   </style>
 
 </head>
@@ -348,9 +360,10 @@
           </p>
 
           <p>
-            Trabajamos con personas, profesionales y empresas que
-            necesitan respuestas claras, defensa sólida y
-            acompañamiento real en cada etapa.
+            Somos un estudio jurídico en Mendoza que asesora a personas,
+            profesionales y empresas. Intervenimos en conflictos laborales,
+            daños y perjuicios, familia, sucesiones, amparos de salud,
+            jubilaciones y otros asuntos jurídicos.
           </p>
 
           <div class="hero-actions">
@@ -425,13 +438,14 @@
         <div class="intro-copy reveal delay-1">
 
           <p>
-            José & Vasquez Abogados es un estudio jurídico en Mendoza
-            orientado a brindar soluciones concretas, comprensibles y
-            técnicamente sólidas. Asesoramos en
-            <a class="seo-inline-link" href="/derecho-previsional-mendoza/">derecho previsional</a>,
+            José & Vasquez Abogados brinda asesoramiento y representación
+            jurídica en Mendoza a personas, profesionales y empresas.
+            Intervenimos en <a class="seo-inline-link" href="/derecho-laboral-mendoza/">derecho laboral</a>,
+            <a class="seo-inline-link" href="/derecho-civil-mendoza/">daños y perjuicios y responsabilidad civil</a>,
             <a class="seo-inline-link" href="/familia-sucesiones-mendoza/">familia y sucesiones</a>,
             <a class="seo-inline-link" href="/amparos-mendoza/">amparos de salud</a>
-            y otras áreas de práctica.
+            y <a class="seo-inline-link" href="/derecho-previsional-mendoza/">derecho previsional</a>,
+            además de otras áreas de práctica.
           </p>
 
           <p>
@@ -583,13 +597,14 @@
           </span>
 
           <h2>
-            Asesoramiento integral para personas y empresas.
+            Asesoramiento jurídico en Mendoza para personas y empresas.
           </h2>
 
           <p>
-            Abordamos cada asunto con una estrategia específica,
-            combinando prevención, negociación y litigación cuando
-            el caso lo requiere.
+            Abordamos cada asunto según sus particularidades: desde
+            un despido o un accidente de tránsito hasta una sucesión,
+            una negativa de cobertura médica o un trámite previsional.
+            Evaluamos las alternativas de prevención, negociación y litigación.
           </p>
 
         </div>
@@ -601,12 +616,12 @@
 
             <span class="card-num">01</span>
 
-            <h3><a class="card-link" href="/derecho-civil-mendoza/">Derecho civil</a></h3>
+            <h3><a class="card-link" href="/derecho-civil-mendoza/">Derecho civil y daños y perjuicios</a></h3>
 
             <p>
-              Daños y perjuicios, accidentes de tránsito,
-              responsabilidad civil, contratos, cobros, desalojos
-              y conflictos patrimoniales.
+              Reclamos por accidentes de tránsito, indemnizaciones
+              por daños, responsabilidad civil y conflictos patrimoniales.
+              También intervenimos en contratos, cobros y desalojos.
             </p>
 
           </article>
@@ -619,8 +634,9 @@
             <h3><a class="card-link" href="/derecho-laboral-mendoza/">Derecho laboral</a></h3>
 
             <p>
-              Despidos, trabajo no registrado, accidentes laborales,
-              diferencias salariales, reclamos e intervención preventiva.
+              Despidos e indemnizaciones, trabajo no registrado,
+              diferencias salariales, accidentes de trabajo y asesoramiento
+              preventivo a empleadores y trabajadores.
             </p>
 
           </article>
@@ -738,6 +754,46 @@
 
     </section>
 
+
+
+    <!-- =========================
+         CONSULTAS FRECUENTES — SEO LOCAL
+    ========================== -->
+    <section class="home-questions" aria-labelledby="home-questions-title">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow dark">Consultas frecuentes</span>
+          <h2 id="home-questions-title">¿En qué situaciones podemos asesorarte?</h2>
+          <p>Algunas de las consultas habituales que recibimos de personas y empresas en Mendoza.</p>
+        </div>
+        <div class="home-questions-grid">
+          <article class="home-question">
+            <h3>¿Cómo puedo consultar a un abogado en Mendoza?</h3>
+            <p>
+              Podés <a href="#contacto">enviarnos una consulta</a> explicando brevemente
+              tu situación. Revisaremos la información inicial para indicarte cómo coordinar
+              una entrevista y qué antecedentes podrían ser necesarios.
+            </p>
+          </article>
+          <article class="home-question">
+            <h3>¿Qué hago si me despidieron o tengo un reclamo laboral?</h3>
+            <p>
+              Es conveniente conservar recibos, telegramas, comunicaciones y constancias
+              de pago antes de adoptar decisiones. Podés conocer nuestro
+              <a href="/derecho-laboral-mendoza/">servicio de derecho laboral en Mendoza</a>.
+            </p>
+          </article>
+          <article class="home-question">
+            <h3>¿Puedo reclamar daños por un accidente de tránsito?</h3>
+            <p>
+              La posibilidad de reclamar depende de las circunstancias, la responsabilidad
+              y los daños acreditables. Evaluamos reclamos de
+              <a href="/derecho-civil-mendoza/">daños y perjuicios y responsabilidad civil</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================
          CÓMO TRABAJAMOS
@@ -918,9 +974,10 @@
           <div class="blog-intro">
 
             <p>
-              Compartimos guías, novedades y respuestas a consultas
-              jurídicas frecuentes sobre trabajo, jubilaciones, familia,
-              sucesiones y salud, para ayudarte a conocer tus alternativas.
+              Publicamos guías y respuestas a consultas habituales sobre
+              despidos, accidentes y daños, jubilaciones, familia,
+              sucesiones y cobertura de salud, para ayudarte a conocer
+              tus alternativas antes de tomar una decisión.
             </p>
 
             <a
