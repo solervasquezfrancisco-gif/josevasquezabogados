@@ -13,7 +13,7 @@ published: true
 ---
 # ¿Cómo se reclaman judicialmente los descuentos de ANSES y Ganancias?
 
-Si sos docente jubilado en Mendoza y en tu recibo de haberes aparecen descuentos por la [**Ley 24.463 (topes jubilatorios)**](https://josevasquezabogados.com.ar/blog/descuento-ley-24463-docentes-mendoza/) o por el **[Impuesto a las Ganancias](https://josevasquezabogados.com.ar/blog/ganancias-jubilados-docentes-mendoza/)**, es importante que sepas que existen antecedentes judiciales favorables que permiten cuestionarlos.
+Si sos docente jubilado en Mendoza y en tu recibo de haberes aparecen descuentos por la [Ley 24.463 (topes jubilatorios)](https://josevasquezabogados.com.ar/blog/descuento-ley-24463-docentes-mendoza/) o por el **[Impuesto a las Ganancias](https://josevasquezabogados.com.ar/blog/ganancias-jubilados-docentes-mendoza/)**, es importante que sepas que existen antecedentes judiciales favorables que permiten cuestionarlos.
 
 En determinados casos, es posible iniciar una **acción de amparo ante la Justicia Federal** para solicitar que dejen de aplicarse esos descuentos y que se devuelvan las sumas retenidas indebidamente.
 
