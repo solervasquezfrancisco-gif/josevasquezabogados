@@ -1,14 +1,11 @@
 ---
-title: >-
-  ¿Sos docente jubilado en Mendoza y ANSES te descuenta por la Ley 24.463? Podés reclamar
+title: "¿Sos docente jubilado en Mendoza y ANSES te descuenta por la Ley 24.463? Podés reclamar"
 date: 2026-11-27
 author: Martina José
 category: Previsional
-excerpt: >-
-  ¿ANSES te descuenta por el artículo 9 de la Ley 24.463? Conocé qué pueden reclamar los docentes jubilados de Mendoza y qué documentación conviene revisar.
+excerpt: "¿ANSES te descuenta por el artículo 9 de la Ley 24.463? Conocé qué pueden reclamar los docentes jubilados de Mendoza y qué documentación conviene revisar."
 seo_title: "Ley 24.463: descuentos a docentes jubilados en Mendoza"
-seo_description: >-
-  ¿ANSES te aplica el artículo 9 de la Ley 24.463? Conocé cuándo los docentes jubilados de Mendoza pueden reclamar el cese del descuento y su reintegro.
+seo_description: "¿ANSES te aplica el artículo 9 de la Ley 24.463? Conocé cuándo los docentes jubilados de Mendoza pueden reclamar el cese del descuento y su reintegro."
 published: true
 ---
 
