@@ -1,7 +1,7 @@
 ---
 title: "Amparos de salud: qué hacer si una obra social o prepaga niega una prestación"
 category: "Amparos"
-author: "José & Vásquez Abogados"
+author: "José & Vasquez Abogados"
 date: 2026-09-02
 excerpt: "Una negativa o una demora de cobertura puede requerir una respuesta rápida. Qué documentación conviene reunir y qué aspectos suelen analizarse antes de evaluar un amparo."
 image: ""
