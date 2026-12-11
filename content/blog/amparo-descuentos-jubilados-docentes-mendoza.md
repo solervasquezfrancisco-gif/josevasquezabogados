@@ -1,7 +1,7 @@
 ---
 title: "Amparo por descuentos a docentes jubilados en Mendoza: ANSES y Ganancias"
 date: 2026-11-27
-author: "Francisco Vásquez"
+author: "Francisco Vasquez"
 category: "Previsional"
 excerpt: "Cómo reclamar descuentos por la Ley 24.463 y Ganancias en jubilaciones docentes de Mendoza, cuándo cabe un amparo y qué documentación revisar."
 seo_title: "Amparo docentes jubilados Mendoza: ANSES y Ganancias"
