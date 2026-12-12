@@ -160,6 +160,44 @@ if(fs.existsSync(homePath)){
   fs.writeFileSync(homePath,home);
 }
 
+
+// Inserta Google Tag Manager en todos los HTML generados, sin editar los originales.
+const GTM_ID = 'GTM-KZZDNHWQ';
+const GTM_TAG = `
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+`;
+let taggedPages = 0;
+function installGoogleTagManager(dir){
+  for(const entry of fs.readdirSync(dir, {withFileTypes:true})){
+    const file = path.join(dir, entry.name);
+    if(entry.isDirectory()){
+      installGoogleTagManager(file);
+    } else if(entry.isFile() && /\.html?$/i.test(entry.name)){
+      const html = fs.readFileSync(file,'utf8');
+      if(html.includes(GTM_ID)) continue;
+      if(/googletagmanager\.com\/(?:gtm\.js|gtag\/js)/i.test(html)){
+        console.warn(`Etiqueta de Google preexistente: revisar ${path.relative(OUT,file)}`);
+        continue;
+      }
+      if(!/<head(?:\s[^>]*)?>/i.test(html)){
+        console.warn(`Sin etiqueta head: ${path.relative(OUT,file)}`);
+        continue;
+      }
+      fs.writeFileSync(file,html.replace(/<head(?:\s[^>]*)?>/i, match=>match+GTM_TAG));
+      taggedPages++;
+    }
+  }
+}
+installGoogleTagManager(OUT);
+console.log(`Google Tag Manager: ${taggedPages} páginas etiquetadas.`);
+
 // Sitemap regenerado con páginas estáticas + blog actual.
 const urls=[];
 function collectHtml(dir, rel=''){
