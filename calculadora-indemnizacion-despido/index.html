@@ -526,7 +526,9 @@
     .contact .secondary-cta a { color: #f8f3e8; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width:700px) { .seo-guide { padding: 26px 20px; } }
   </style>
-</head>
+<style>
+label small,.help{display:block;font-size:13px;color:var(--muted);font-weight:400;line-height:1.55;margin-top:6px} input[type=text],select{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid var(--border);border-radius:9px;background:white;color:var(--text);font:inherit;min-width:0} select:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px} .advanced{margin-top:23px;border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:white} .advanced summary{cursor:pointer;font-weight:700;color:var(--green-dark)} .advanced .grid{margin-top:16px} .group-heading{padding:10px 20px;background:var(--cream);font-size:12px;color:var(--green-dark);font-weight:700;letter-spacing:.04em;text-transform:uppercase} #formulas p{margin:10px 0} .summary-box strong,.total span:last-child{overflow-wrap:anywhere} .summary-box:last-child{border-color:var(--green)} #results{scroll-margin-top:16px} @media(max-width:700px){.result-row,.total{gap:10px;padding:12px}.result-row span:first-child{min-width:0}.summary{grid-template-columns:1fr 1fr}.summary-box:first-child{grid-column:1/-1}.summary-box{padding:12px}.summary-box strong{font-size:16px}.advanced{padding:12px}.actions button{flex:1}}
+</style></head>
 
 <body>
 
@@ -575,167 +577,62 @@
     </p>
 
     <form id="form">
-
-      <div class="grid">
-
-        <label>
-          Fecha de ingreso
-          <input id="fechaIngreso" type="date" required>
-        </label>
-
-        <label>
-          Fecha de despido
-          <input id="fechaDespido" type="date" required>
-        </label>
-
-        <label class="full">
-          Mejor remuneración mensual, normal y habitual
-          <input id="mrmnh" type="number" min="0" step="0.01"
-                 placeholder="Ej. 1500000" required>
-        </label>
-
-      </div>
-
-      <label class="check">
-        <input id="mismoSueldo" type="checkbox" checked>
-
-        <span>
-          Mi sueldo actual es igual a la mejor remuneración informada
-          <small>
-            Desmarcá esta opción si tu sueldo al momento del despido era diferente.
-          </small>
-        </span>
-      </label>
-
-      <label id="sueldoActualWrap" class="hidden">
-        Sueldo actual
-        <input id="sueldoActual" type="number" min="0" step="0.01">
-      </label>
-
-      <div class="grid">
-
-        <fieldset>
-          <legend>¿Te dieron preaviso?</legend>
-
-          <div class="radios">
-            <label>
-              <input type="radio" name="preaviso" value="si">
-              Sí
-            </label>
-
-            <label>
-              <input type="radio" name="preaviso" value="no" checked>
-              No
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>¿El despido fue con causa?</legend>
-
-          <div class="radios">
-            <label>
-              <input type="radio" name="causa" value="no" checked>
-              No
-            </label>
-
-            <label>
-              <input type="radio" name="causa" value="si">
-              Sí
-            </label>
-
-            <label>
-              <input type="radio" name="causa" value="duda">
-              No estoy seguro
-            </label>
-          </div>
-        </fieldset>
-
-      </div>
-
-      <fieldset id="aguinaldoJunioWrap" class="hidden">
-
-        <legend>¿Te pagaron el aguinaldo de junio?</legend>
-
-        <div class="radios">
-          <label>
-            <input type="radio" name="aguinaldoJunio" value="si" checked>
-            Sí
-          </label>
-
-          <label>
-            <input type="radio" name="aguinaldoJunio" value="no">
-            No
-          </label>
-        </div>
-
-      </fieldset>
-
-      <div id="error" class="hidden"></div>
-
-      <div class="actions">
-        <button class="calculate" type="submit">
-          Calcular indemnización
-        </button>
-
-        <button id="limpiar" class="clear" type="button">
-          Limpiar
-        </button>
-      </div>
-
-    </form>
+  <div class="grid">
+    <label>Fecha de ingreso<input id="fechaIngreso" type="date" required></label>
+    <label>Fecha de despido (último día del vínculo)<input id="fechaDespido" type="date" required min="2024-07-09"></label>
+    <label class="full">Último sueldo mensual bruto ($)<input id="sueldo" type="text" inputmode="decimal" placeholder="Ej.: 1.200.000,00" required><small>Antes de los descuentos. Ingresá el sueldo mensual completo, no el proporcional del último mes.</small></label>
+    <label class="full">¿Cómo fue el despido?<select id="causa"><option value="no">Sin causa</option><option value="si">Con causa invocada por el empleador</option><option value="duda">No estoy seguro</option></select></label>
+    <label>¿Te dieron preaviso completo y por escrito?<select id="preaviso"><option value="no">No</option><option value="si">Sí</option><option value="parcial">Solo una parte</option></select></label>
+    <label id="parcialWrap" class="hidden">Días de preaviso efectivamente otorgados<input id="diasPreaviso" type="number" min="0" max="60" step="1" placeholder="Ej.: 10"></label>
+    <label>Vacaciones del año del despido ya gozadas<select id="vacEstado"><option value="no">Ninguna</option><option value="si">Sí, gocé vacaciones de ese año</option><option value="duda">No sé</option></select><small>No incluyas las vacaciones del año anterior.</small></label>
+    <label id="vacWrap" class="hidden">Días gozados de ese año<input id="vacUsadas" type="number" min="0" max="366" step="0.01"></label>
+  </div>
+  <div id="pruebaHint" class="notice hidden" style="margin-top:18px"></div>
+  <details class="advanced" id="advanced"><summary>Datos adicionales para un cálculo más preciso</summary>
+    <p class="help">Completá solo los campos que conozcas. Si los dejás vacíos, se supone sueldo constante y régimen general.</p>
+    <div class="grid">
+      <label class="full">Período de prueba aplicable<select id="prueba"><option value="6">6 meses (regla general)</option><option value="8">8 meses (CCT habilitado, empresa de 6 a 100 empleados)</option><option value="12">12 meses (CCT habilitado, hasta 5 empleados)</option><option value="0">No corresponde / empleador perdió el período de prueba</option></select><small>Si no te registraron desde el ingreso o ya trabajaste para el mismo empleador, revisá si corresponde.</small></label>
+      <label>Base mensual para antigüedad (art. 245)<input id="base245" type="text" inputmode="decimal" placeholder="Igual al sueldo informado"><small>Desde el 06/03/2026: mejor base mensual computable, sin SAC ni pagos no mensuales; variables según promedio legal.</small></label>
+      <label>Tope indemnizatorio del CCT ($)<input id="tope" type="text" inputmode="decimal" placeholder="Opcional"><small>Ingresá el tope publicado, no el salario promedio. Se aplica el piso del 67%.</small></label>
+      <label>Mejor remuneración bruta del semestre actual<input id="mejorSac" type="text" inputmode="decimal" placeholder="Igual al sueldo informado"></label>
+      <label>Total bruto devengado en el semestre actual<input id="devengado" type="text" inputmode="decimal" placeholder="Estimación automática"><small>Incluí el proporcional del último mes; no incluyas el SAC ni indemnizaciones.</small></label>
+      <label>Sueldo base para vacaciones<input id="baseVac" type="text" inputmode="decimal" placeholder="Igual al sueldo informado"></label>
+      <label>Días anuales de vacaciones según CCT<input id="anuales" type="number" min="1" max="366" step="1" placeholder="Escala legal automática"></label>
+      <label>Días pendientes de años anteriores (exigibles)<input id="vacPrev" type="number" min="0" max="366" step="0.01" placeholder="0"></label>
+      <label id="junioWrap" class="hidden">Aguinaldo de junio anterior pendiente ($)<input id="junio" type="text" inputmode="decimal" placeholder="0"><small>Ingresá el saldo bruto impago, si lo conocés.</small></label>
+      <label>Salario bruto del último mes ya abonado<input id="salarioPagado" type="text" inputmode="decimal" placeholder="0"></label>
+      <label>SAC bruto del semestre ya abonado<input id="sacPagado" type="text" inputmode="decimal" placeholder="0"></label>
+      <label>Otros conceptos remunerativos pendientes<input id="otros" type="text" inputmode="decimal" placeholder="0"></label>
+      <label>Otros conceptos no remunerativos pendientes<input id="otrosNo" type="text" inputmode="decimal" placeholder="0"></label>
+      <label>Anticipos indemnizatorios ya abonados<input id="indPagada" type="text" inputmode="decimal" placeholder="0"></label>
+      <label>Descuentos estimados sobre rubros salariales (%)<input id="descuento" type="number" min="0" max="100" step="0.1" value="17"><small>Orientativo: 11% jubilación, 3% obra social y 3% PAMI; sin topes ni Ganancias.</small></label>
+      <label>Prorrateo de salario e integración<select id="divisor"><option value="calendario">Días reales del mes</option><option value="30">Divisor convencional de 30 días</option></select><small>Usá el criterio aplicable a tu liquidación.</small></label>
+    </div>
+  </details>
+  <div id="error" class="hidden" role="alert"></div>
+  <div class="actions"><button class="calculate" type="submit">Calcular mi liquidación</button><button id="limpiar" class="clear" type="button">Limpiar</button></div>
+  <p class="help">Gratis, sin registro. Los datos se calculan en tu navegador.</p>
+</form>
 
     <section id="results" class="hidden">
 
-      <div class="summary">
-
-        <div class="summary-box">
-          <small>Antigüedad</small>
-          <strong id="antiguedad"></strong>
-        </div>
-
-        <div class="summary-box">
-          <small>Períodos art. 245</small>
-          <strong id="periodos"></strong>
-        </div>
-
-        <div class="summary-box">
-          <small>Total estimado</small>
-          <strong id="totalSuperior"></strong>
-        </div>
-
+      <div class="summary" aria-live="polite">
+        <div class="summary-box"><small>Antigüedad</small><strong id="antiguedad"></strong></div>
+        <div class="summary-box"><small>Bruto estimado</small><strong id="totalSuperior"></strong></div>
+        <div class="summary-box"><small>Neto orientativo</small><strong id="netoSuperior"></strong></div>
       </div>
-
-      <div id="avisoPrueba" class="notice hidden">
-        <strong>Período de prueba.</strong>
-        Según las fechas ingresadas, la relación laboral se encontraría
-        dentro de los primeros seis meses. Por ello, este cálculo no incluye
-        indemnización por antigüedad ni integración del mes de despido.
-      </div>
-
-      <div id="avisoCausa" class="notice hidden">
-        <strong>Despido con causa.</strong>
-        Si la causa invocada por el empleador resulta jurídicamente válida,
-        las indemnizaciones propias de un despido sin causa pueden no
-        corresponder. Esta estimación permite conocer los importes que
-        podrían resultar relevantes si la causa fuera cuestionada.
-      </div>
-
+      <div id="avisos" aria-live="polite"></div>
       <div class="result-table">
-
-        <div class="result-heading">
-          <h2>Liquidación estimada</h2>
-        </div>
-
+        <div class="result-heading"><h2 id="resultTitle">Liquidación estimada</h2></div>
         <div id="filas"></div>
-
-        <div class="total">
-          <span>TOTAL ESTIMADO</span>
-          <span id="totalFinal"></span>
-        </div>
-
+        <div class="total"><span>TOTAL BRUTO ESTIMADO</span><span id="totalFinal"></span></div>
+        <div class="result-row"><span>Descuentos orientativos</span><span id="descuentos"></span></div>
+        <div class="total"><span>NETO ORIENTATIVO</span><span id="netoFinal"></span></div>
       </div>
-
+      <div id="alternativo" class="notice hidden" style="margin-top:18px"></div>
+      <details id="sacExtra" class="advanced"><summary>Eventuales adicionales de SAC sobre indemnizaciones</summary><div id="extraFilas"></div><p class="help">No incluidos en el total principal: su procedencia es discutida y existen precedentes mendocinos que los rechazan.</p></details>
+      <details class="advanced"><summary>Ver cómo se calcularon los importes</summary><div id="formulas" class="help"></div></details>
+      <div class="actions"><button id="copiar" class="clear" type="button">Copiar resultado</button><span id="copiaEstado" role="status"></span></div>
       <div class="disclaimer">
         <strong>Importante:</strong>
         El resultado constituye una estimación orientativa realizada
@@ -779,11 +676,11 @@
       <li><strong>Antigüedad:</strong> una estimación basada en las fechas de inicio y extinción informadas.</li>
       <li><strong>Preaviso e integración del mes de despido:</strong> conceptos que pueden corresponder según cómo se produjo la desvinculación.</li>
       <li><strong>Días trabajados y sueldo anual complementario:</strong> conceptos salariales que pueden integrar la liquidación final.</li>
-      <li><strong>Vacaciones:</strong> importe estimado por la herramienta que requiere especial verificación de la proporcionalidad correspondiente.</li>
+      <li><strong>Vacaciones:</strong> vacaciones proporcionales al tiempo trabajado durante el año del despido, descontando los días ya gozados de ese período.</li>
     </ul>
     <div class="info-box">
       <strong>Importante: alcances y limitaciones</strong>
-      <p>La calculadora utiliza parámetros generales y no contempla todos los regímenes, topes indemnizatorios, convenios colectivos ni circunstancias especiales. El apartado de vacaciones debe ser revisado antes de tomar el resultado como referencia de pago o reclamo. Si tuviste períodos no registrados, remuneraciones variables o una desvinculación controvertida, conviene analizar el caso individualmente.</p>
+      <p>La calculadora utiliza parámetros generales y no contempla todos los regímenes, topes indemnizatorios, convenios colectivos ni circunstancias especiales. Se puede informar el tope del convenio y ajustar las bases salariales. No incluye regímenes especiales, fondos de cese sustitutos, agravantes ni intereses. Si tuviste períodos no registrados, remuneraciones variables o una desvinculación controvertida, conviene analizar el caso individualmente.</p>
     </div>
 
     <h2>Preguntas frecuentes sobre la indemnización por despido</h2>
@@ -793,11 +690,11 @@
     </div>
     <div class="faq-item">
       <h3>¿Qué sueldo debo ingresar?</h3>
-      <p>La herramienta solicita la mejor remuneración mensual, normal y habitual y, si es diferente, el sueldo al momento del despido. Identificar la remuneración jurídicamente computable puede requerir revisar recibos, pagos, conceptos variables y el régimen aplicable.</p>
+      <p>Ingresá tu último sueldo mensual bruto. Si la base del artículo 245 o la remuneración del semestre difieren, podés informarlas en los datos adicionales. Identificar la remuneración jurídicamente computable puede requerir revisar recibos, pagos, conceptos variables y el régimen aplicable.</p>
     </div>
     <div class="faq-item">
       <h3>¿Qué pasa si me despidieron con causa?</h3>
-      <p>La procedencia de las indemnizaciones depende, entre otras cuestiones, de la validez de la causa alegada y de las circunstancias acreditadas. Un resultado numérico no determina por sí mismo si la causa invocada es válida.</p>
+      <p>La procedencia de las indemnizaciones depende, entre otras cuestiones, de la validez de la causa alegada y de las circunstancias acreditadas. La herramienta separa los escenarios con causa válida y sin causa o causa impugnada; no determina si la causa es válida.</p>
     </div>
     <div class="faq-item">
       <h3>¿La calculadora contempla el trabajo no registrado?</h3>
@@ -814,7 +711,7 @@
       <a href="/derecho-laboral-mendoza/">Ver Derecho Laboral en Mendoza</a>
       <a href="/#contacto">Solicitar una consulta</a>
     </div>
-    <p style="font-size:13px;color:var(--muted);margin-top:26px">Referencia normativa general: <a href="https://www.argentina.gob.ar/normativa/nacional/25552/actualizacion" target="_blank" rel="noopener noreferrer">Ley de Contrato de Trabajo, texto actualizado</a>. La aplicación concreta debe evaluarse en cada caso.</p>
+    <p style="font-size:13px;color:var(--muted);margin-top:26px">Referencia normativa general: <a href="https://www.argentina.gob.ar/normativa/nacional/25552/actualizacion" target="_blank" rel="noopener noreferrer">Ley de Contrato de Trabajo, texto actualizado</a>. Ver también <a href="https://www.argentina.gob.ar/normativa/nacional/ley-27802-423680/texto" target="_blank" rel="noopener noreferrer">Ley 27.802</a> (arts. 48 y 51), publicada el 06/03/2026. La aplicación concreta debe evaluarse en cada caso.</p>
   </section>
 
 </main>
@@ -824,829 +721,37 @@
 </footer>
 
 <script>
-(function () {
-
-  const form = document.getElementById("form");
-
-  const fechaIngreso = document.getElementById("fechaIngreso");
-  const fechaDespido = document.getElementById("fechaDespido");
-
-  const mrmnh = document.getElementById("mrmnh");
-
-  const mismoSueldo = document.getElementById("mismoSueldo");
-  const sueldoActual = document.getElementById("sueldoActual");
-  const sueldoActualWrap = document.getElementById("sueldoActualWrap");
-
-  const aguinaldoJunioWrap =
-    document.getElementById("aguinaldoJunioWrap");
-
-  const results = document.getElementById("results");
-  const error = document.getElementById("error");
-  const filas = document.getElementById("filas");
-
-  const formatoPesos = new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-
-
-  function convertirFecha(valor) {
-
-    const partes = valor.split("-").map(Number);
-
-    return new Date(Date.UTC(
-      partes[0],
-      partes[1] - 1,
-      partes[2]
-    ));
-  }
-
-
-  function diasMes(anio, mes) {
-
-    return new Date(
-      Date.UTC(anio, mes, 0)
-    ).getUTCDate();
-  }
-
-
-  function agregarMeses(fecha, cantidad) {
-
-    const anio = fecha.getUTCFullYear();
-    const mes = fecha.getUTCMonth();
-    const dia = fecha.getUTCDate();
-
-    const totalMeses = mes + cantidad;
-
-    const nuevoAnio =
-      anio + Math.floor(totalMeses / 12);
-
-    const nuevoMes =
-      ((totalMeses % 12) + 12) % 12;
-
-    const nuevoDia =
-      Math.min(
-        dia,
-        diasMes(nuevoAnio, nuevoMes + 1)
-      );
-
-    return new Date(
-      Date.UTC(nuevoAnio, nuevoMes, nuevoDia)
-    );
-  }
-
-
-  function agregarAnios(fecha, cantidad) {
-
-    const anio = fecha.getUTCFullYear() + cantidad;
-    const mes = fecha.getUTCMonth();
-    const dia = fecha.getUTCDate();
-
-    return new Date(
-      Date.UTC(
-        anio,
-        mes,
-        Math.min(dia, diasMes(anio, mes + 1))
-      )
-    );
-  }
-
-
-  function aniosCompletos(inicio, fin) {
-
-    let anios =
-      fin.getUTCFullYear() -
-      inicio.getUTCFullYear();
-
-    if (agregarAnios(inicio, anios) > fin) {
-      anios--;
-    }
-
-    return Math.max(0, anios);
-  }
-
-
-  function antiguedadDetallada(inicio, fin) {
-
-    let anios =
-      fin.getUTCFullYear() -
-      inicio.getUTCFullYear();
-
-    let meses =
-      fin.getUTCMonth() -
-      inicio.getUTCMonth();
-
-    let dias =
-      fin.getUTCDate() -
-      inicio.getUTCDate();
-
-    if (dias < 0) {
-
-      meses--;
-
-      let mesAnterior = fin.getUTCMonth();
-      let anioAnterior = fin.getUTCFullYear();
-
-      if (mesAnterior === 0) {
-        mesAnterior = 12;
-        anioAnterior--;
-      }
-
-      dias += diasMes(
-        anioAnterior,
-        mesAnterior
-      );
-    }
-
-    if (meses < 0) {
-      anios--;
-      meses += 12;
-    }
-
-    return {
-      anios,
-      meses,
-      dias
-    };
-  }
-
-
-  function diferenciaDias(inicio, fin) {
-
-    return Math.floor(
-      (fin - inicio) / 86400000
-    );
-  }
-
-
-  function radio(nombre) {
-
-    const seleccionado =
-      document.querySelector(
-        'input[name="' + nombre + '"]:checked'
-      );
-
-    return seleccionado
-      ? seleccionado.value
-      : null;
-  }
-
-
-  function mostrarError(texto) {
-
-    error.textContent = texto;
-    error.classList.remove("hidden");
-    results.classList.add("hidden");
-  }
-
-
-  function agregarFila(nombre, valor) {
-
-    if (Math.abs(valor) < 0.005) {
-      return;
-    }
-
-    const fila = document.createElement("div");
-    fila.className = "result-row";
-
-    const concepto = document.createElement("span");
-    concepto.textContent = nombre;
-
-    const importe = document.createElement("span");
-    importe.textContent =
-      formatoPesos.format(valor);
-
-    fila.appendChild(concepto);
-    fila.appendChild(importe);
-
-    filas.appendChild(fila);
-  }
-
-
-  mismoSueldo.addEventListener("change", function () {
-
-    sueldoActualWrap.classList.toggle(
-      "hidden",
-      mismoSueldo.checked
-    );
-  });
-
-
-  fechaDespido.addEventListener("change", function () {
-
-    if (!fechaDespido.value) {
-      aguinaldoJunioWrap.classList.add("hidden");
-      return;
-    }
-
-    const fecha =
-      convertirFecha(fechaDespido.value);
-
-    const mes =
-      fecha.getUTCMonth() + 1;
-
-    aguinaldoJunioWrap.classList.toggle(
-      "hidden",
-      mes <= 6
-    );
-  });
-
-
-  form.addEventListener("submit", function (evento) {
-
-    evento.preventDefault();
-
-    error.classList.add("hidden");
-
-    if (
-      !fechaIngreso.value ||
-      !fechaDespido.value
-    ) {
-
-      mostrarError(
-        "Completá las fechas de ingreso y despido."
-      );
-
-      return;
-    }
-
-
-    const ingreso =
-      convertirFecha(fechaIngreso.value);
-
-    const despido =
-      convertirFecha(fechaDespido.value);
-
-
-    if (despido < ingreso) {
-
-      mostrarError(
-        "La fecha de despido no puede ser anterior a la fecha de ingreso."
-      );
-
-      return;
-    }
-
-
-    const mejorRemuneracion =
-      Number(mrmnh.value);
-
-    const sueldo =
-      mismoSueldo.checked
-        ? mejorRemuneracion
-        : Number(sueldoActual.value);
-
-
-    if (
-      !(mejorRemuneracion > 0) ||
-      !(sueldo > 0)
-    ) {
-
-      mostrarError(
-        "Ingresá una remuneración válida."
-      );
-
-      return;
-    }
-
-
-    /* =========================
-       ANTIGÜEDAD
-       ========================= */
-
-    const antiguedad =
-      antiguedadDetallada(
-        ingreso,
-        despido
-      );
-
-    const anios =
-      aniosCompletos(
-        ingreso,
-        despido
-      );
-
-
-    const aniversario =
-      agregarAnios(
-        ingreso,
-        anios
-      );
-
-
-    const tresMesesDespues =
-      agregarMeses(
-        aniversario,
-        3
-      );
-
-
-    let periodos =
-      anios;
-
-    if (despido > tresMesesDespues) {
-      periodos++;
-    }
-
-
-    /* =========================
-       PERÍODO DE PRUEBA
-       ========================= */
-
-    const finPeriodoPrueba =
-      agregarMeses(
-        ingreso,
-        6
-      );
-
-    const periodoPrueba =
-      despido <= finPeriodoPrueba;
-
-
-    /* =========================
-       ART. 245
-       Sin tope CCT
-       Sin Vizzoti
-       ========================= */
-
-    let indemnizacionAntiguedad = 0;
-
-    if (!periodoPrueba) {
-
-      indemnizacionAntiguedad =
-        periodos *
-        mejorRemuneracion;
-
-      if (indemnizacionAntiguedad <
-          mejorRemuneracion) {
-
-        indemnizacionAntiguedad =
-          mejorRemuneracion;
-      }
-    }
-
-
-    /* =========================
-       PREAVISO
-       ========================= */
-
-    const preavisoOtorgado =
-      radio("preaviso") === "si";
-
-    let mesesPreaviso = 0;
-
-    if (
-      !periodoPrueba &&
-      !preavisoOtorgado
-    ) {
-
-      mesesPreaviso =
-        anios <= 5
-          ? 1
-          : 2;
-    }
-
-
-    const preaviso =
-      sueldo *
-      mesesPreaviso;
-
-    const sacPreaviso =
-      preaviso / 12;
-
-
-    /* =========================
-       MES DEL DESPIDO
-       ========================= */
-
-    const anioDespido =
-      despido.getUTCFullYear();
-
-    const mesDespido =
-      despido.getUTCMonth() + 1;
-
-    const diaDespido =
-      despido.getUTCDate();
-
-    const totalDiasMes =
-      diasMes(
-        anioDespido,
-        mesDespido
-      );
-
-
-    const diasFaltantes =
-      totalDiasMes -
-      diaDespido;
-
-
-    let integracion = 0;
-
-    if (
-      !periodoPrueba &&
-      !preavisoOtorgado &&
-      diasFaltantes > 0
-    ) {
-
-      integracion =
-        (sueldo / totalDiasMes) *
-        diasFaltantes;
-    }
-
-
-    const sacIntegracion =
-      integracion / 12;
-
-
-    /* =========================
-       DÍAS TRABAJADOS
-       ========================= */
-
-    const diasTrabajados =
-      (sueldo / totalDiasMes) *
-      diaDespido;
-
-
-    /* =========================
-       VACACIONES
-       
-       IMPORTANTE:
-       NO se proporcionalizan
-       por días trabajados del año.
-       
-       Se toman directamente
-       los días legales según
-       antigüedad al despido.
-       ========================= */
-
-    let diasVacaciones;
-
-    if (anios < 5) {
-
-      diasVacaciones = 14;
-
-    } else if (anios < 10) {
-
-      diasVacaciones = 21;
-
-    } else if (anios < 20) {
-
-      diasVacaciones = 28;
-
-    } else {
-
-      diasVacaciones = 35;
-    }
-
-
-    const valorDiaVacaciones =
-      sueldo / 25;
-
-
-    const vacaciones =
-      valorDiaVacaciones *
-      diasVacaciones;
-
-
-    const sacVacaciones =
-      vacaciones / 12;
-
-
-    /* =========================
-       SAC PROPORCIONAL
-       ========================= */
-
-    const enero1 =
-      new Date(
-        Date.UTC(anioDespido, 0, 1)
-      );
-
-
-    let sacProporcional = 0;
-
-
-    if (mesDespido <= 6) {
-
-      const junio30 =
-        new Date(
-          Date.UTC(
-            anioDespido,
-            5,
-            30
-          )
-        );
-
-
-      const inicioSemestre =
-        ingreso > enero1
-          ? ingreso
-          : enero1;
-
-
-      const diasSemestre =
-        diferenciaDias(
-          enero1,
-          junio30
-        ) + 1;
-
-
-      const diasTrabajadosSemestre =
-        Math.max(
-          0,
-          diferenciaDias(
-            inicioSemestre,
-            despido
-          ) + 1
-        );
-
-
-      sacProporcional =
-        (sueldo / 2) *
-        (
-          diasTrabajadosSemestre /
-          diasSemestre
-        );
-
-    } else {
-
-      const julio1 =
-        new Date(
-          Date.UTC(
-            anioDespido,
-            6,
-            1
-          )
-        );
-
-
-      const diciembre31 =
-        new Date(
-          Date.UTC(
-            anioDespido,
-            11,
-            31
-          )
-        );
-
-
-      const inicioSegundoSemestre =
-        ingreso > julio1
-          ? ingreso
-          : julio1;
-
-
-      const diasSegundoSemestre =
-        diferenciaDias(
-          julio1,
-          diciembre31
-        ) + 1;
-
-
-      const diasTrabajadosSegundo =
-        Math.max(
-          0,
-          diferenciaDias(
-            inicioSegundoSemestre,
-            despido
-          ) + 1
-        );
-
-
-      sacProporcional =
-        (sueldo / 2) *
-        (
-          diasTrabajadosSegundo /
-          diasSegundoSemestre
-        );
-
-
-      if (
-        radio("aguinaldoJunio") === "no"
-      ) {
-
-        const junio30 =
-          new Date(
-            Date.UTC(
-              anioDespido,
-              5,
-              30
-            )
-          );
-
-
-        const inicioPrimerSemestre =
-          ingreso > enero1
-            ? ingreso
-            : enero1;
-
-
-        if (
-          inicioPrimerSemestre <= junio30
-        ) {
-
-          const diasPrimerSemestre =
-            diferenciaDias(
-              enero1,
-              junio30
-            ) + 1;
-
-
-          const diasTrabajadosPrimero =
-            diferenciaDias(
-              inicioPrimerSemestre,
-              junio30
-            ) + 1;
-
-
-          sacProporcional +=
-            (sueldo / 2) *
-            (
-              diasTrabajadosPrimero /
-              diasPrimerSemestre
-            );
-        }
-      }
-    }
-
-
-    /* =========================
-       RESULTADOS
-       ========================= */
-
-    const conceptos = [
-
-      [
-        "Indemnización por antigüedad",
-        indemnizacionAntiguedad
-      ],
-
-      [
-        "Indemnización sustitutiva de preaviso",
-        preaviso
-      ],
-
-      [
-        "SAC sobre preaviso",
-        sacPreaviso
-      ],
-
-      [
-        "Integración del mes de despido",
-        integracion
-      ],
-
-      [
-        "SAC sobre integración",
-        sacIntegracion
-      ],
-
-      [
-        "Días trabajados del mes",
-        diasTrabajados
-      ],
-
-      [
-        "SAC proporcional",
-        sacProporcional
-      ],
-
-      [
-        "Vacaciones no gozadas (" +
-        diasVacaciones +
-        " días)",
-        vacaciones
-      ],
-
-      [
-        "SAC sobre vacaciones",
-        sacVacaciones
-      ]
-
-    ];
-
-
-    const total =
-      conceptos.reduce(
-        function (acumulado, concepto) {
-
-          return acumulado +
-                 concepto[1];
-
-        },
-        0
-      );
-
-
-    filas.innerHTML = "";
-
-
-    conceptos.forEach(
-      function (concepto) {
-
-        agregarFila(
-          concepto[0],
-          concepto[1]
-        );
-      }
-    );
-
-
-    document.getElementById(
-      "antiguedad"
-    ).textContent =
-      antiguedad.anios +
-      " años, " +
-      antiguedad.meses +
-      " meses y " +
-      antiguedad.dias +
-      " días";
-
-
-    document.getElementById(
-      "periodos"
-    ).textContent =
-      periodoPrueba
-        ? "No aplica"
-        : periodos +
-          (periodos === 1
-            ? " período"
-            : " períodos");
-
-
-    document.getElementById(
-      "totalSuperior"
-    ).textContent =
-      formatoPesos.format(total);
-
-
-    document.getElementById(
-      "totalFinal"
-    ).textContent =
-      formatoPesos.format(total);
-
-
-    document.getElementById(
-      "avisoPrueba"
-    ).classList.toggle(
-      "hidden",
-      !periodoPrueba
-    );
-
-
-    const causa =
-      radio("causa");
-
-
-    document.getElementById(
-      "avisoCausa"
-    ).classList.toggle(
-      "hidden",
-      causa === "no"
-    );
-
-
-    results.classList.remove("hidden");
-
-
-    results.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  });
-
-
-  document.getElementById(
-    "limpiar"
-  ).addEventListener(
-    "click",
-    function () {
-
-      form.reset();
-
-      mismoSueldo.checked = true;
-
-      sueldoActualWrap.classList.add(
-        "hidden"
-      );
-
-      aguinaldoJunioWrap.classList.add(
-        "hidden"
-      );
-
-      results.classList.add(
-        "hidden"
-      );
-
-      error.classList.add(
-        "hidden"
-      );
-    }
-  );
-
+(function(){'use strict';
+const DAY=86400000, dt=(y,m,d)=>new Date(Date.UTC(y,m,d)), round=n=>Math.round((n+Number.EPSILON)*100)/100, days=(a,b)=>Math.round((b-a)/DAY)+1, max=(a,b)=>a>b?a:b, min=(a,b)=>a<b?a:b;
+function parse(s){const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s?d:null;}
+function months(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n;return dt(y,m,Math.min(d.getUTCDate(),dt(y,m+1,0).getUTCDate()));}
+function years(a,b){let n=b.getUTCFullYear()-a.getUTCFullYear();return Math.max(0,n-(months(a,n*12)>b?1:0));}
+function senior(a,b){const y=years(a,b);let m=0;while(m<11&&months(a,y*12+m+1)<=b)m++;return `${y} años, ${m} meses y ${days(months(a,y*12+m),b)-1} días`;}
+function monthPay(a,b,s,div){const first=dt(b.getUTCFullYear(),b.getUTCMonth(),1),last=dt(b.getUTCFullYear(),b.getUTCMonth()+1,0),n=Math.max(0,days(max(a,first),b)),den=div==='30'?30:last.getUTCDate();return {n,den,amount:round(s*(a<=first&&+b===+last?1:Math.min(n,den)/den)),remaining:last.getUTCDate()-b.getUTCDate()};}
+function semester(a,b,s,div){const first=dt(b.getUTCFullYear(),b.getUTCMonth()<6?0:6,1),last=dt(first.getUTCFullYear(),first.getUTCMonth()+6,0);let cur=max(a,first),total=0;while(cur<=b){const through=min(b,dt(cur.getUTCFullYear(),cur.getUTCMonth()+1,0));total+=monthPay(cur,through,s,div).amount;cur=dt(cur.getUTCFullYear(),cur.getUTCMonth()+1,1);}return {total:round(total),n:days(max(a,first),b),length:days(first,last)};}
+function calc(v){const a=parse(v.start),b=parse(v.end);if(!a||!b||a>b)throw Error('Revisá las fechas: el despido no puede ser anterior al ingreso.');if(b<parse('2024-07-09'))throw Error('Esta herramienta estima despidos desde el 09/07/2024. Para fechas anteriores consultanos.');if(!(v.salary>0))throw Error('Ingresá un sueldo bruto mayor a cero.');const reform=b>=parse('2026-03-06'), y=b.getUTCFullYear(),salary=v.salary,prueba=v.trial>0&&b<months(a,a<parse('2024-07-09')?3:v.trial),anios=years(a,b),periods=Math.max(1,anios+(b>months(a,anios*12+3)?1:0));const mp=monthPay(a,b,salary,v.div),sem=semester(a,b,salary,v.div),best=v.best??salary,accrued=v.accrued??sem.total,sac123=round(accrued/12),sacLaw=round(best/2*sem.n/sem.length),sacGross=Math.max(sac123,sacLaw),sac=round(Math.max(0,sacGross-v.sacPaid)),wage=round(Math.max(0,mp.amount-v.wagePaid));const endYear=dt(y,11,31),annual=v.annual??(endYear<=months(a,60)?14:endYear<=months(a,120)?21:endYear<=months(a,240)?28:35),worked=days(max(a,dt(y,0,1)),b),yearDays=days(dt(y,0,1),endYear),earned=annual*worked/yearDays,pending=Math.max(0,earned-v.used),vacBase=v.vacBase??salary,vac=round(pending*vacBase/25),prev=round(v.previous*vacBase/25),base=v.base??salary,capped=v.cap===null?base:Math.min(base,Math.max(v.cap,base*.67)),noticeDays=prueba?(reform?0:15):(b>months(a,60)?60:30),missing=v.notice==='si'?0:Math.max(0,noticeDays-(v.notice==='parcial'?v.noticeGiven:0)),pre=round(salary*missing/30),integration=(!prueba&&v.notice==='no')?round(salary*mp.remaining/mp.den):0,sen=prueba?0:round(capped*periods);
+const rem=round(wage+sac+v.june+v.other), deductions=round(rem*v.discount/100);
+function scenario(withInd){const p=withInd?pre:0,i=withInd?integration:0,t=withInd?sen:0,ind=round(t+p+i),paid=Math.min(v.indPaid,ind),non=round(vac+prev+v.otherNon+ind-paid),gross=round(rem+non),extra=[round(p/12),round(i/12),round((vac+prev)/12)];return {p,i,t,paid,non,gross,net:round(gross-deductions),extra,extraTotal:round(extra.reduce((x,z)=>x+z,0))};}
+return {reform,prueba,periods,seniority:senior(a,b),mp,sem,best,accrued,sac123,sacLaw,sacGross,sac,wage,annual,worked,yearDays,earned,pending,vacBase,vac,prev,base,capped,noticeDays,missing,rem,deductions,without:scenario(false),with:scenario(true)};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={calc,monthPay,parse};return;}
+const $=id=>document.getElementById(id),form=$('form'),money=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}),fmt=new Intl.NumberFormat('es-AR',{maximumFractionDigits:4});let copied='';
+function amount(id,optional=true){let raw=$(id).value.trim().replace(/\s|\$/g,'');if(!raw){if(optional)return null;throw Error('Completá el sueldo bruto mensual.');}if(!/^(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/.test(raw))throw Error('Revisá el importe: '+$(id).closest('label').childNodes[0].textContent.trim()+'. Usá por ejemplo 1.200.000,00.');let n=Number(raw.includes(',')?raw.replace(/\./g,'').replace(',','.'): /\.\d{3}(?:\.|$)/.test(raw)?raw.replace(/\./g,''):raw);if(!Number.isFinite(n)||n<0||n>1e13)throw Error('Importe inválido.');return n;}
+function num(id,def=0){const el=$(id);if(!el.value)return def;const n=Number(el.value);if(!Number.isFinite(n)||!el.checkValidity())throw Error('Revisá el campo '+el.closest('label').childNodes[0].textContent.trim()+'.');return n;}
+function sync(){const a=parse($('fechaIngreso').value),b=parse($('fechaDespido').value);$('parcialWrap').classList.toggle('hidden',$('preaviso').value!=='parcial');$('vacWrap').classList.toggle('hidden',$('vacEstado').value!=='si');$('junioWrap').classList.toggle('hidden',!b||!a||b.getUTCMonth()<6||a>dt(b.getUTCFullYear(),5,30));const inTrial=a&&b&&a<=b&&Number($('prueba').value)>0&&b<months(a,a<parse('2024-07-09')?3:Number($('prueba').value));$('pruebaHint').classList.toggle('hidden',!inTrial);$('pruebaHint').textContent=inTrial?'Por las fechas, podrías estar en período de prueba. Si no corresponde (por ejemplo, falta de registración inicial), modificalo en Datos adicionales.':'';}
+function get(){return {start:$('fechaIngreso').value,end:$('fechaDespido').value,salary:amount('sueldo',false),cause:$('causa').value,notice:$('preaviso').value,noticeGiven:$('preaviso').value==='parcial'?num('diasPreaviso'):0,trial:Number($('prueba').value),base:amount('base245'),cap:amount('tope'),best:amount('mejorSac'),accrued:amount('devengado'),vacBase:amount('baseVac'),annual:num('anuales',null),used:$('vacEstado').value==='si'?num('vacUsadas'):0,previous:num('vacPrev'),june:$('junioWrap').classList.contains('hidden')?0:amount('junio')??0,wagePaid:amount('salarioPagado')??0,sacPaid:amount('sacPagado')??0,other:amount('otros')??0,otherNon:amount('otrosNo')??0,indPaid:amount('indPagada')??0,discount:num('descuento',17),div:$('divisor').value};}
+function row(target,label,value,zero=false){if(!zero&&Math.abs(value)<.005)return;const r=document.createElement('div');r.className='result-row';const l=document.createElement('span'),n=document.createElement('span');l.textContent=label;n.textContent=money.format(value);r.append(l,n);target.append(r);}
+function heading(target,t){const h=document.createElement('div');h.className='group-heading';h.textContent=t;target.append(h);}
+function notice(t){const d=document.createElement('div');d.className='notice';d.textContent=t;$('avisos').append(d);}
+function track(name){try{if(typeof window.gtag==='function')window.gtag('event',name,{calculator_type:'despido'});}catch(e){}}
+function display(v,r){const primary=v.cause==='no'?r.with:r.without,alt=r.with;const title=v.cause==='no'?'Despido sin causa':'Liquidación si la causa es válida';$('resultTitle').textContent=title;$('antiguedad').textContent=r.seniority;$('totalSuperior').textContent=$('totalFinal').textContent=money.format(primary.gross);$('netoSuperior').textContent=$('netoFinal').textContent=money.format(primary.net);$('descuentos').textContent=money.format(-r.deductions);$('avisos').replaceChildren();if(v.start<'2024-07-09'&&v.end<'2024-10-09')notice('Ingreso anterior al 09/07/2024: se estima el período de prueba histórico de tres meses. Revisá el régimen transitorio y las circunstancias del caso.');if(r.prueba)notice('Período de prueba estimado: no se incluye antigüedad ni integración. '+(r.reform?'Desde el 06/03/2026 tampoco corresponde preaviso durante un período de prueba válido.':'Antes del 06/03/2026 se estima el preaviso de 15 días si no fue otorgado.'));if(v.cause!=='no')notice('La validez de la causa requiere revisión profesional. El total principal muestra los rubros comunes a una causa válida; abajo se compara con un despido sin causa.');if(!r.prueba&&v.cap===null)notice('No informaste el tope indemnizatorio del convenio: el escenario sin causa utiliza la base sin tope. Puede sobreestimar la indemnización.');if(v.vacBase===null||v.best===null||v.accrued===null)notice('Se estimaron las bases no informadas con el sueldo actual. Si hubo aumentos, comisiones u horas extra, completá los datos adicionales.');if($('vacEstado').value==='duda')notice('Se supuso que no gozaste vacaciones correspondientes al año del despido.');if(v.notice==='parcial')notice('Preaviso parcial: se estima la indemnización por el plazo faltante; la integración no se agrega automáticamente en ese supuesto.');if(v.indPaid>0&&primary.paid<v.indPaid)notice('Los anticipos indemnizatorios exceden el monto estimado de esos rubros o corresponden a otro escenario; revisá su imputación.');
+const f=$('filas');f.replaceChildren();heading(f,'Conceptos remunerativos');row(f,`Días trabajados del último mes (${r.mp.n} días), saldo`,r.wage,true);row(f,'Aguinaldo proporcional, saldo',r.sac,true);row(f,'Aguinaldo de junio pendiente',v.june);row(f,'Otros remunerativos',v.other);heading(f,'Conceptos indemnizatorios y no remunerativos');row(f,`Vacaciones no gozadas (${fmt.format(r.pending)} días)`,r.vac,true);row(f,'Vacaciones de años anteriores',r.prev);row(f,`Antigüedad (art. 245 · ${r.periods} período/s)`,primary.t);row(f,'Preaviso omitido (art. 232)',primary.p);row(f,'Integración del mes (art. 233)',primary.i);row(f,'Otros no remunerativos',v.otherNon);row(f,'Anticipos indemnizatorios',-primary.paid);
+const al=$('alternativo');al.classList.toggle('hidden',v.cause==='no');al.replaceChildren();if(v.cause!=='no'){const h=document.createElement('strong');h.textContent='Escenario alternativo: despido sin causa o causa impugnada';al.append(h);row(al,'Antigüedad',alt.t,true);row(al,'Preaviso',alt.p,true);row(al,'Integración',alt.i,true);row(al,'Anticipos indemnizatorios',-alt.paid);row(al,'Total bruto alternativo',alt.gross,true);row(al,'Neto orientativo alternativo',alt.net,true);}
+const ex=$('extraFilas');ex.replaceChildren();row(ex,'SAC sobre preaviso',primary.extra[0],true);row(ex,'SAC sobre integración',primary.extra[1],true);row(ex,'SAC sobre vacaciones no gozadas',primary.extra[2],true);row(ex,'Total bruto si se admiten estos adicionales',round(primary.gross+primary.extraTotal),true);if(v.cause!=='no')row(ex,'Total bruto alternativo con adicionales',round(alt.gross+alt.extraTotal),true);
+const ff=$('formulas');ff.replaceChildren();const notes=[`Normativa: ${r.reform?'Ley 27.802 (vigente desde 06/03/2026)':'régimen anterior a Ley 27.802'} y LCT.`,`Salario: ${r.mp.n} días; divisor ${r.mp.den} (mes completo = sueldo completo). Integración: ${r.mp.remaining} días faltantes si procede, mismo divisor.`,`SAC: art. 123 = ${money.format(r.accrued)} / 12 = ${money.format(r.sac123)}; Ley 23.041 = ${money.format(r.best)} / 2 × ${r.sem.n}/${r.sem.length} = ${money.format(r.sacLaw)}. Se estima el mayor, antes de pagos.`,`Vacaciones: ${r.annual} × ${r.worked}/${r.yearDays} = ${fmt.format(r.earned)} días; menos ${v.used} gozados, saldo ${fmt.format(r.pending)} × ${money.format(r.vacBase)} / 25.`,`Art. 245: ${r.periods} período/s (fracción superior a 3 meses), base ${money.format(r.base)}; base tras tope ${money.format(r.capped)}. No corresponde si hay período de prueba válido o causa válida.`,`Preaviso: ${r.noticeDays} días teóricos, ${r.missing} días faltantes según los datos, cuando procede.`,`Descuentos: ${v.discount}% del saldo remunerativo. No incluye topes previsionales, Ganancias, descuentos sindicales ni revisión de aportes ya retenidos.`];notes.forEach(t=>{const p=document.createElement('p');p.textContent=t;ff.append(p);});copied=`José & Vásquez Abogados — ${title}\nIngreso: ${v.start}\nDespido: ${v.end}\nAntigüedad: ${r.seniority}\n${f.innerText}\nBruto: ${money.format(primary.gross)}\nNeto orientativo: ${money.format(primary.net)}${v.cause==='no'?'':'\nBruto alternativo sin causa: '+money.format(alt.gross)}\nEstimación orientativa, no liquidación definitiva.`;$('results').classList.remove('hidden');$('results').scrollIntoView({behavior:'smooth',block:'start'});track('calculator_complete');}
+form.addEventListener('input',()=>{sync();$('results').classList.add('hidden');$('error').classList.add('hidden');});form.addEventListener('change',sync);form.addEventListener('submit',e=>{e.preventDefault();$('error').classList.add('hidden');try{const v=get();if(v.notice==='parcial'&&!$('diasPreaviso').value)throw Error('Indicá los días de preaviso recibidos.');if($('vacEstado').value==='si'&&!$('vacUsadas').value)throw Error('Indicá los días de vacaciones gozados.');display(v,calc(v));}catch(err){$('error').textContent=err.message;$('error').classList.remove('hidden');$('results').classList.add('hidden');}});$('limpiar').addEventListener('click',()=>{form.reset();$('advanced').open=false;sync();$('results').classList.add('hidden');$('error').classList.add('hidden');$('copiaEstado').textContent='';});$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copied);$('copiaEstado').textContent='Resultado copiado.';}catch(e){$('copiaEstado').textContent='No se pudo copiar automáticamente; seleccioná el resultado.';}});document.querySelector('.whatsapp').addEventListener('click',()=>track('calculator_whatsapp_click'));sync();
 })();
+
 </script>
 
 </body>
