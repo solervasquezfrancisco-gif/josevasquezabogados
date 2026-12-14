@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Calculadora orientativa de liquidación final por renuncia de José & Vasquez Abogados, Mendoza." />
+  <meta name="description" content="Calculá tu liquidación final por renuncia en Argentina: sueldo pendiente, aguinaldo y vacaciones proporcionales. Herramienta gratuita de José & Vasquez Abogados, Mendoza." />
   <meta name="robots" content="index,follow" />
-  <title>Liquidación final por renuncia | José & Vasquez Abogados</title>
+  <title>Calculadora de liquidación final por renuncia | José & Vasquez Abogados</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +42,43 @@
       .result-row{flex-direction:column;gap:4px}
       .result-row strong{text-align:left}
     }
+
+    .calculator-card *{box-sizing:border-box}
+    .calculator-card [hidden]{display:none!important}
+    .calculator-step{border:0;padding:0;margin:0 0 25px;min-width:0}
+    .calculator-step legend{font:600 1.02rem Inter,sans-serif;color:#14253f;margin-bottom:15px;padding:0}
+    .calculator-field small,.calc-help{font-size:.83rem;color:#555e5c;line-height:1.5}
+    .calculator-field select{width:100%;border:1px solid rgba(20,37,63,.18);border-radius:10px;padding:13px 14px;background:#fff;font:inherit;color:#14253f}
+    .calculator-field select:focus,.calculator-card summary:focus-visible,.calculator-card button:focus-visible{outline:2px solid #a67e43;outline-offset:3px}
+    .calculator-card details{border-top:1px solid rgba(20,37,63,.12);padding:17px 0 0;margin-top:20px}
+    .calculator-card summary{cursor:pointer;font-weight:600;color:#14253f;line-height:1.5}
+    .calculator-card details .calculator-grid{margin-top:18px}
+    .calc-radio{display:flex;gap:9px;flex-wrap:wrap}
+    .calc-radio label{display:flex;gap:7px;align-items:center;border:1px solid rgba(20,37,63,.15);border-radius:8px;padding:10px 13px;cursor:pointer;font-size:.94rem;font-weight:500}
+    .calc-radio input,.calc-check input{width:auto;accent-color:#99805b;margin:0}
+    .calc-radio label:has(input:checked){background:#f6f1e8;border-color:#99805b}
+    .calc-check{display:flex;align-items:flex-start;gap:9px;font-size:.9rem;line-height:1.5;margin-top:15px}
+    .calc-check input{margin-top:4px;flex-shrink:0}
+    .calc-total-hero{background:#f6f1e8;border:1px solid #e7ded0;border-radius:12px;padding:21px 23px;margin:16px 0 22px;display:grid;gap:5px}
+    .calc-total-hero strong{color:#17211e;font-size:clamp(1.85rem,5vw,2.65rem);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}
+    .calc-total-hero span{color:#555e5c;font-size:.88rem}
+    .result-list{gap:0}
+    .result-row{align-items:baseline}
+    .result-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .result-row small{display:block;color:#555e5c;font-size:.81rem;margin-top:5px;line-height:1.4}
+    .calc-section-label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#786343;font-weight:600;margin:20px 0 4px}
+    .calc-estimate-net{border:1px solid #e4ded2;border-radius:10px;margin-top:19px;padding:14px 16px;background:#faf8f4}
+    .calc-estimate-net .result-row:last-of-type{border-bottom:0}
+    .calc-estimate-net p{margin:8px 0 0}
+    .calc-faq{margin-top:40px;line-height:1.65}
+    .calc-faq h2{font-size:1.65rem;margin:0 0 16px}
+    .calc-faq h3{font-size:1.12rem;margin:22px 0 4px}
+    .calc-faq p{margin:0 0 12px}
+    .calc-faq a,.calculator-note a{color:#6d5437;text-decoration:underline}
+    .calc-main-action{min-height:48px}
+    .calc-warning{color:#6d5437;font-size:.86rem;line-height:1.55;margin:10px 0 0}
+    @media(max-width:760px){.calculator-heading{margin-bottom:26px}.calculator-heading h1{font-size:clamp(2.2rem,9vw,3.7rem);line-height:1.02}.calculator-card .result-row{flex-direction:row;gap:12px;align-items:baseline}.calculator-card .result-row strong{text-align:right;font-size:.92rem}.calc-main-action{flex:1}.calc-total-hero{padding:17px}.calculator-card .calculator-grid{gap:16px}}
+    @media(max-width:350px){.calculator-card .result-row{flex-direction:column;gap:4px}.calculator-card .result-row strong{text-align:left}}
   </style>
 </head>
 
@@ -74,64 +111,114 @@
         </p>
       </div>
 
-      <section class="calculator-card">
+      <section class="calculator-card" aria-label="Calculadora de liquidación por renuncia">
         <form id="renuncia-form">
-          <div class="calculator-grid">
-            <div class="calculator-field">
-              <label for="fechaIngreso">Fecha de ingreso</label>
-              <input type="date" id="fechaIngreso" required>
+          <fieldset class="calculator-step">
+            <legend>1. Datos de tu trabajo</legend>
+            <div class="calculator-grid">
+              <div class="calculator-field">
+                <label for="fechaIngreso">¿Cuándo empezaste a trabajar?</label>
+                <input type="date" id="fechaIngreso" min="1900-01-01" max="2100-12-31" required>
+                <small id="fechaIngresoLocal">Fecha de ingreso.</small>
+              </div>
+              <div class="calculator-field">
+                <label for="fechaRenuncia">¿Cuándo termina tu relación laboral?</label>
+                <input type="date" id="fechaRenuncia" min="1900-01-01" max="2100-12-31" required>
+                <small id="fechaRenunciaLocal">Último día de la relación laboral (inclusive).</small>
+              </div>
             </div>
-
+          </fieldset>
+          <fieldset class="calculator-step">
+            <legend>2. Tu sueldo</legend>
             <div class="calculator-field">
-              <label for="fechaRenuncia">Último día trabajado</label>
-              <input type="date" id="fechaRenuncia" required>
+              <label for="sueldo">Último sueldo mensual bruto ($)</label>
+              <input type="text" inputmode="decimal" id="sueldo" placeholder="Ej.: 1.200.000" required autocomplete="off" aria-describedby="sueldoHelp">
+              <small id="sueldoHelp">Sueldo de un mes completo, antes de descuentos. No incluyas el aguinaldo ni indemnizaciones.</small>
             </div>
-
+            <div class="calculator-field" style="margin-top:15px">
+              <label for="cambioSueldo">¿Tu sueldo cambió durante el semestre o tenés comisiones u otros adicionales variables?</label>
+              <select id="cambioSueldo"><option value="no">No, fue siempre el mismo</option><option value="si">Sí</option><option value="unknown">No sé</option></select>
+              <small>El semestre es enero–junio o julio–diciembre, según tu fecha de renuncia.</small>
+            </div>
+            <div id="sueldoVariable" hidden class="calculator-grid" style="margin-top:16px">
+              <div class="calculator-field"><label for="mejorSueldo">Mayor remuneración bruta del semestre ($)</label><input id="mejorSueldo" type="text" inputmode="decimal" placeholder="Opcional" autocomplete="off"><small>La mayor remuneración mensual computable para el aguinaldo, sin incluir SAC.</small></div>
+              <div class="calculator-field"><label for="remSemestre">Total de remuneraciones del semestre ($)</label><input id="remSemestre" type="text" inputmode="decimal" placeholder="Opcional" autocomplete="off"><small>Sumá las remuneraciones devengadas hasta la renuncia, incluyendo el último mes proporcional. Sin aguinaldo ni indemnizaciones.</small></div>
+            </div>
+          </fieldset>
+          <fieldset class="calculator-step">
+            <legend>3. Tus vacaciones</legend>
             <div class="calculator-field">
-              <label for="sueldo">Mejor remuneración mensual bruta</label>
-              <input type="number" id="sueldo" min="0" step="0.01" placeholder="Ej.: 1200000" required>
+              <label for="vacacionEstado">¿Ya tomaste vacaciones correspondientes al año de tu renuncia?</label>
+              <select id="vacacionEstado"><option value="no">No</option><option value="si">Sí</option><option value="unknown">No sé</option></select>
+              <small>No cuentes vacaciones del año anterior que hayas tomado este año.</small>
             </div>
-
-            <div class="calculator-field">
-              <label for="otros">Otros conceptos pendientes</label>
-              <input type="number" id="otros" min="0" step="0.01" placeholder="Opcional">
+            <div class="calculator-field" id="vacacionCantidad" hidden style="margin-top:16px">
+              <label for="vacGozadas">¿Cuántos días de ese período ya tomaste?</label><input type="number" id="vacGozadas" min="0" max="366" step="0.01" placeholder="Ej.: 7">
+              <small>Ingresá días corridos de vacaciones imputados al año de renuncia.</small>
             </div>
-          </div>
-
+          </fieldset>
+          <details id="avanzado">
+            <summary>Datos adicionales para un cálculo más preciso (opcional)</summary>
+            <p class="calc-help">Completá solo lo que corresponda. Si dejás estos campos vacíos, se usan los supuestos generales indicados en el resultado.</p>
+            <div class="calculator-grid">
+              <div class="calculator-field"><label for="baseVac">Base mensual para vacaciones ($)</label><input id="baseVac" type="text" inputmode="decimal" placeholder="Igual al último sueldo" autocomplete="off"><small>Permite ajustar la base por adicionales y remuneraciones variables (art. 155 LCT).</small></div>
+              <div class="calculator-field"><label for="diasAnuales">Días de vacaciones anuales por convenio</label><input id="diasAnuales" type="number" min="1" max="366" step="1" placeholder="Escala legal automática"><small>Solo si te corresponde una cantidad distinta según convenio o contrato.</small></div>
+              <div class="calculator-field"><label for="vacAnteriores">Días pendientes de vacaciones de años anteriores</label><input id="vacAnteriores" type="number" min="0" max="366" step="0.01" placeholder="0"><small>Solo si corresponde abonarlos; requieren verificación particular.</small></div>
+              <div class="calculator-field"><label for="salarioPagado">Sueldo del último mes ya abonado ($)</label><input id="salarioPagado" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><small>Importe bruto, no lo que recibiste en mano.</small></div>
+              <div class="calculator-field"><label for="sacPagado">Aguinaldo de este semestre ya abonado ($)</label><input id="sacPagado" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><small>Importe bruto abonado por el mismo semestre.</small></div>
+              <div class="calculator-field"><label for="otros">Otros importes remunerativos pendientes ($)</label><input id="otros" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><small>Por ejemplo, sueldos anteriores o aguinaldo de otro semestre. No dupliques conceptos ya incluidos.</small></div>
+              <div class="calculator-field"><label for="otrosNoRem">Otros importes no sujetos a aportes ($)</label><input id="otrosNoRem" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><small>Solo importes que sepas que corresponden y que no estén incluidos en otros rubros.</small></div>
+            </div>
+          </details>
           <div class="calculator-actions">
-            <button class="btn btn-primary" type="submit">Calcular liquidación</button>
+            <button class="btn btn-primary calc-main-action" type="submit">Calcular mi liquidación</button>
             <button class="secondary-btn" type="button" id="limpiar">Limpiar</button>
           </div>
-
-          <div class="calculator-error" id="error"></div>
+          <div class="calculator-error" id="error" role="alert"></div>
+          <p class="calc-help" style="margin:15px 0 0">Gratis, sin registro. Los datos ingresados se procesan en tu navegador.</p>
         </form>
-
-        <div class="result-box" id="resultado">
-          <h2>Estimación orientativa</h2>
-
+        <div class="result-box" id="resultado" aria-live="polite" aria-atomic="false" tabindex="-1">
+          <h2>Tu liquidación final estimada</h2>
+          <div class="calc-total-hero"><span>Total bruto pendiente estimado</span><strong id="rTotal">$ 0</strong><span id="rPeriodo"></span></div>
           <div class="result-list">
-            <div class="result-row"><span>Días trabajados del último mes</span><strong id="rDias">$ 0</strong></div>
-            <div class="result-row"><span>SAC proporcional</span><strong id="rSac">$ 0</strong></div>
-            <div class="result-row"><span>Vacaciones proporcionales no gozadas</span><strong id="rVacaciones">$ 0</strong></div>
-            <div class="result-row"><span>Otros conceptos pendientes</span><strong id="rOtros">$ 0</strong></div>
-            <div class="result-row result-total"><span>Total estimado</span><strong id="rTotal">$ 0</strong></div>
+            <div class="calc-section-label">Conceptos remunerativos</div>
+            <div class="result-row"><div>Sueldo pendiente del último mes<small id="detalleDias"></small></div><strong id="rDias">$ 0</strong></div>
+            <div class="result-row"><div>Aguinaldo proporcional pendiente (SAC)<small id="detalleSac"></small></div><strong id="rSac">$ 0</strong></div>
+            <div class="result-row" id="filaOtros" hidden><span>Otros conceptos remunerativos</span><strong id="rOtros">$ 0</strong></div>
+            <div class="calc-section-label">Conceptos indemnizatorios y otros</div>
+            <div class="result-row"><div>Vacaciones proporcionales no gozadas<small id="detalleVac"></small></div><strong id="rVacaciones">$ 0</strong></div>
+            <div class="result-row" id="filaVacPrev" hidden><span>Vacaciones de períodos anteriores</span><strong id="rVacPrev">$ 0</strong></div>
+            <div class="result-row" id="filaOtrosNoRem" hidden><span>Otros importes no sujetos a aportes</span><strong id="rOtrosNoRem">$ 0</strong></div>
           </div>
-
-          <div class="calculator-note">
-            Esta herramienta brinda una estimación general. La liquidación real puede variar según
-            remuneraciones variables, convenios colectivos, vacaciones ya gozadas, SAC ya abonado,
-            adicionales, comisiones, horas extras u otras circunstancias particulares. La renuncia
-            no genera indemnización por antigüedad propia del despido sin causa.
+          <div class="calc-estimate-net">
+            <div class="result-row"><span>Aportes personales estimados (17%)</span><strong id="rDescuentos">$ 0</strong></div>
+            <div class="result-row result-total"><span>Neto aproximado a cobrar</span><strong id="rNeto">$ 0</strong></div>
+            <p class="calc-help">Estimación simple: 11% jubilación, 3% obra social y 3% INSSJP sobre conceptos remunerativos pendientes. No aplica topes, mínimos, cuotas sindicales, Ganancias ni otros ajustes; no reemplaza el recibo de liquidación.</p>
           </div>
-
+          <div id="sacVacBox" class="calculator-note">
+            <strong>Un posible adicional: SAC sobre vacaciones no gozadas</strong>
+            <div class="result-row"><span>Importe adicional discutido</span><strong id="rSacVac">$ 0</strong></div>
+            <p class="calc-help">Su procedencia depende del criterio jurisprudencial aplicable. No está incluido en los totales principales.</p>
+            <div class="result-row"><span>Total bruto si corresponde ese adicional</span><strong id="rTotalConSacVac">$ 0</strong></div>
+          </div>
+          <p class="calc-warning" id="rAdvertencias" hidden></p>
+          <details><summary>Ver cómo se hizo el cálculo</summary><div id="rMetodologia" class="calc-help" style="margin-top:12px;white-space:pre-line"></div></details>
+          <div class="calculator-note">La renuncia no genera la indemnización por antigüedad propia del despido sin causa. Esta herramienta se aplica a trabajadores mensualizados del régimen general de la LCT y brinda una estimación orientativa. No calcula regímenes especiales, intereses, diferencias por convenio ni eventuales reclamos adicionales.</div>
           <div class="calculator-actions">
-            <a class="btn btn-primary"
-               href="https://wa.me/542615599687?text=Hola%2C%20quisiera%20consultar%20por%20mi%20liquidaci%C3%B3n%20final%20por%20renuncia"
-               target="_blank" rel="noopener">
-              Consultar por WhatsApp
-            </a>
+            <a class="btn btn-primary" id="consultaRenuncia" href="https://wa.me/542615599687?text=Hola%2C%20quisiera%20consultar%20por%20mi%20liquidaci%C3%B3n%20final%20por%20renuncia" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="secondary-btn" type="button" id="copiar">Copiar resultado</button>
           </div>
+          <p class="calc-help" id="copiaEstado" role="status"></p>
         </div>
+      </section>
+      <section class="calc-faq" aria-label="Preguntas frecuentes">
+        <h2>¿Qué me corresponde cobrar si renuncio?</h2>
+        <p>En Argentina, la liquidación final por renuncia comprende el sueldo devengado pendiente, el aguinaldo proporcional y la compensación por vacaciones no gozadas, además de otros conceptos que correspondan. No incluye la indemnización por antigüedad del despido sin causa.</p>
+        <h3>¿Me corresponden vacaciones si trabajé menos de seis meses?</h3>
+        <p>Sí. Al finalizar la relación laboral, el artículo 156 de la Ley de Contrato de Trabajo prevé la compensación proporcional por vacaciones, incluso en relaciones de corta duración. Esta calculadora usa la proporción del período anual según días corridos, como estimación general.</p>
+        <h3>¿Cómo se calcula el aguinaldo proporcional?</h3>
+        <p>La herramienta compara la doceava parte de las remuneraciones devengadas en el semestre (art. 123 LCT) con el 50% de la mejor remuneración mensual computable, proporcional al tiempo trabajado (Ley 23.041 y Decreto 1078/84), y utiliza el mayor como criterio orientativo.</p>
+        <p class="calc-help">Fuentes: <a href="https://www.argentina.gob.ar/normativa/nacional/25552/actualizacion" target="_blank" rel="noopener">LCT, arts. 123, 150, 155 y 156</a> y <a href="https://www.argentina.gob.ar/normativa/nacional/decreto-1078-1984-105143/texto" target="_blank" rel="noopener">Decreto 1078/84</a>. Si tenés dudas sobre tu liquidación, consultá con un abogado laboral.</p>
       </section>
     </div>
   </main>
@@ -159,119 +246,132 @@
   </a>
 
   <script>
-    const form = document.getElementById("renuncia-form");
-    const resultado = document.getElementById("resultado");
-    const error = document.getElementById("error");
-    const limpiar = document.getElementById("limpiar");
-
-    const money = new Intl.NumberFormat("es-AR", {
-      style: "currency",
-      currency: "ARS",
-      maximumFractionDigits: 2
-    });
-
-    function daysBetween(a, b) {
-      const ms = 24 * 60 * 60 * 1000;
-      return Math.floor((b - a) / ms);
+  (() => {
+    'use strict';
+    const DAY=86400000;
+    const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+    const date=(y,m,d)=>new Date(Date.UTC(y,m,d));
+    const parseDate=s=>{const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s?d:null;};
+    const days=(a,b)=>Math.round((b-a)/DAY)+1;
+    const maxDate=(a,b)=>a>b?a:b;
+    const minDate=(a,b)=>a<b?a:b;
+    function anniversary(d,n){
+      const y=d.getUTCFullYear()+n,m=d.getUTCMonth();
+      return date(y,m,Math.min(d.getUTCDate(),date(y,m+1,0).getUTCDate()));
     }
-
-    function yearsBetween(a, b) {
-      let years = b.getFullYear() - a.getFullYear();
-      const md = b.getMonth() - a.getMonth();
-      if (md < 0 || (md === 0 && b.getDate() < a.getDate())) years--;
-      return Math.max(0, years);
+    function legalVacation(ingreso,year){
+      const end=date(year,11,31);
+      return end<=anniversary(ingreso,5)?14:end<=anniversary(ingreso,10)?21:end<=anniversary(ingreso,20)?28:35;
     }
-
-    function vacationDaysBySeniority(years) {
-      if (years <= 5) return 14;
-      if (years <= 10) return 21;
-      if (years <= 20) return 28;
-      return 35;
+    function monthPay(start,end,salary){
+      const y=end.getUTCFullYear(),m=end.getUTCMonth();
+      const first=date(y,m,1),last=date(y,m+1,0);
+      const n=Math.max(0,days(maxDate(start,first),end));
+      const full=start<=first&&+end===+last;
+      return {n,full,amount:round(salary*(full?1:Math.min(n,30)/30))};
     }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      error.style.display = "none";
-      resultado.style.display = "none";
-
-      const ingresoValue = document.getElementById("fechaIngreso").value;
-      const renunciaValue = document.getElementById("fechaRenuncia").value;
-      const sueldo = Number(document.getElementById("sueldo").value);
-      const otros = Number(document.getElementById("otros").value || 0);
-
-      if (!ingresoValue || !renunciaValue || !sueldo || sueldo <= 0) {
-        error.textContent = "Completá la fecha de ingreso, el último día trabajado y la remuneración.";
-        error.style.display = "block";
-        return;
+    function estimateSemester(start,end,salary){
+      const first=date(end.getUTCFullYear(),end.getUTCMonth()<6?0:6,1);
+      const last=date(first.getUTCFullYear(),first.getUTCMonth()+6,0);
+      let cur=maxDate(start,first),total=0;
+      while(cur<=end){
+        const through=minDate(end,date(cur.getUTCFullYear(),cur.getUTCMonth()+1,0));
+        total+=monthPay(cur,through,salary).amount;
+        cur=date(cur.getUTCFullYear(),cur.getUTCMonth()+1,1);
       }
-
-      const ingreso = new Date(ingresoValue + "T12:00:00");
-      const renuncia = new Date(renunciaValue + "T12:00:00");
-
-      if (renuncia < ingreso) {
-        error.textContent = "El último día trabajado no puede ser anterior a la fecha de ingreso.";
-        error.style.display = "block";
-        return;
+      return {total:round(total),worked:days(maxDate(start,first),end),length:days(first,last)};
+    }
+    function calculate(v){
+      const start=parseDate(v.start),end=parseDate(v.end);
+      if(!start||!end||start>end)throw Error('La fecha de egreso no puede ser anterior a la fecha de ingreso.');
+      if(!(v.salary>0))throw Error('Ingresá un sueldo mensual bruto mayor que cero.');
+      const year=end.getUTCFullYear();
+      const mp=monthPay(start,end,v.salary);
+      const sem=estimateSemester(start,end,v.salary);
+      const accrued=v.accrued===null?sem.total:v.accrued;
+      const best=v.best===null?v.salary:v.best;
+      const sac123=round(accrued/12),sac23041=round(best/2*sem.worked/sem.length);
+      const sacGross=Math.max(sac123,sac23041);
+      const salaryDue=round(Math.max(0,mp.amount-v.salaryPaid));
+      const sacDue=round(Math.max(0,sacGross-v.sacPaid));
+      const yWorked=days(maxDate(start,date(year,0,1)),end);
+      const yLength=days(date(year,0,1),date(year,11,31));
+      const annual=v.annual===null?legalVacation(start,year):v.annual;
+      const earned=annual*yWorked/yLength;
+      const pending=Math.max(0,earned-v.used);
+      const vacBase=v.vacBase===null?v.salary:v.vacBase;
+      const vac=round(pending*vacBase/25),vacPrev=round(v.previous*vacBase/25);
+      const remunerative=round(salaryDue+sacDue+v.other),nonRem=round(vac+vacPrev+v.otherNonRem);
+      const gross=round(remunerative+nonRem),deductions=round(remunerative*.17);
+      const sacVac=round((vac+vacPrev)/12);
+      return {mp,sem,accrued,best,sac123,sac23041,sacGross,salaryDue,sacDue,yWorked,yLength,annual,earned,pending,vacBase,vac,vacPrev,remunerative,nonRem,gross,deductions,net:round(gross-deductions),sacVac,grossWithSacVac:round(gross+sacVac),duration:days(start,end)};
+    }
+    // Motor sin dependencias, accesible para pruebas locales.
+    if(typeof module!=='undefined'&&module.exports){module.exports={calculate,legalVacation,monthPay,parseDate};return;}
+    const $=id=>document.getElementById(id);
+    const form=$('renuncia-form'),result=$('resultado'),error=$('error');
+    const money=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:2,maximumFractionDigits:2});
+    const num=new Intl.NumberFormat('es-AR',{maximumFractionDigits:4});
+    const datefmt=new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});
+    function readMoney(id,optional=true){
+      const el=$(id), raw=el.value.trim().replace(/\s|\$/g,'');
+      if(!raw&&optional)return null;
+      // Pesos con formato argentino: 1200000, 1.200.000 o 1.200.000,50.
+      if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(raw))throw Error('Revisá el importe de '+el.labels[0].textContent+'. Usá, por ejemplo, 1.200.000,50.');
+      const n=Number(raw.replace(/\./g,'').replace(',','.'));
+      if(!Number.isFinite(n)||n>1e12)throw Error('Ingresá un importe válido.');
+      return n;
+    }
+    function readNumber(id,optional=true){const el=$(id);if(!el.value&&optional)return null;const n=Number(el.value);if(!Number.isFinite(n)||n<0||!el.checkValidity())throw Error('Revisá el campo '+el.labels[0].textContent+'.');return n;}
+    function sync(){
+      const variable=$('cambioSueldo').value!=='no',used=$('vacacionEstado').value==='si';
+      $('sueldoVariable').hidden=!variable;$('mejorSueldo').disabled=!variable;$('remSemestre').disabled=!variable;
+      $('vacacionCantidad').hidden=!used;$('vacGozadas').disabled=!used;$('vacGozadas').required=used;
+      for(const [id,hint] of [['fechaIngreso','Fecha de ingreso.'],['fechaRenuncia','Último día de la relación laboral (inclusive).']]){
+        const d=parseDate($(id).value);$(id+'Local').textContent=d?datefmt.format(d):hint;
       }
-
-      const diasUltimoMes = renuncia.getDate();
-      const diasTrabajadosMonto = (sueldo / 30) * diasUltimoMes;
-
-      const month = renuncia.getMonth();
-      const semestreInicio = month < 6
-        ? new Date(renuncia.getFullYear(), 0, 1, 12)
-        : new Date(renuncia.getFullYear(), 6, 1, 12);
-
-      const inicioSac = ingreso > semestreInicio ? ingreso : semestreInicio;
-      const semestreFin = month < 6
-        ? new Date(renuncia.getFullYear(), 6, 1, 12)
-        : new Date(renuncia.getFullYear() + 1, 0, 1, 12);
-
-      const diasSemestre = daysBetween(semestreInicio, semestreFin);
-      const diasTrabajadosSemestre = Math.max(0, daysBetween(inicioSac, renuncia) + 1);
-      const sacProporcional = (sueldo / 2) * (diasTrabajadosSemestre / diasSemestre);
-
-      const inicioAnio = new Date(renuncia.getFullYear(), 0, 1, 12);
-      const inicioVacaciones = ingreso > inicioAnio ? ingreso : inicioAnio;
-      const finAnio = new Date(renuncia.getFullYear() + 1, 0, 1, 12);
-
-      const diasAnio = daysBetween(inicioAnio, finAnio);
-      const diasTrabajadosAnio = Math.max(0, daysBetween(inicioVacaciones, renuncia) + 1);
-
-      const diciembre31 = new Date(renuncia.getFullYear(), 11, 31, 12);
-      const antiguedad = yearsBetween(ingreso, diciembre31);
-      const diasVacacionesAnuales = vacationDaysBySeniority(antiguedad);
-
-      const vacacionesProporcionalesDias =
-        diasVacacionesAnuales * (diasTrabajadosAnio / diasAnio);
-
-      const vacacionesProporcionalesMonto =
-        vacacionesProporcionalesDias * (sueldo / 25);
-
-      const total =
-        diasTrabajadosMonto +
-        sacProporcional +
-        vacacionesProporcionalesMonto +
-        otros;
-
-      document.getElementById("rDias").textContent = money.format(diasTrabajadosMonto);
-      document.getElementById("rSac").textContent = money.format(sacProporcional);
-      document.getElementById("rVacaciones").textContent = money.format(vacacionesProporcionalesMonto);
-      document.getElementById("rOtros").textContent = money.format(otros);
-      document.getElementById("rTotal").textContent = money.format(total);
-
-      resultado.style.display = "block";
-      resultado.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    limpiar.addEventListener("click", function () {
-      form.reset();
-      resultado.style.display = "none";
-      error.style.display = "none";
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
+    }
+    function hideResult(){result.style.display='none';error.style.display='none';$('copiaEstado').textContent='';}
+    function track(name){try{if(typeof window.gtag==='function')window.gtag('event',name,{calculator_type:'renuncia'});}catch(e){/* El cálculo funciona sin Analytics. */}}
+    function inputs(){
+      const variable=$('cambioSueldo').value!=='no';
+      return {start:$('fechaIngreso').value,end:$('fechaRenuncia').value,salary:readMoney('sueldo',false),best:variable?readMoney('mejorSueldo'):null,accrued:variable?readMoney('remSemestre'):null,used:$('vacacionEstado').value==='si'?readNumber('vacGozadas',false):0,vacBase:readMoney('baseVac'),annual:readNumber('diasAnuales'),previous:readNumber('vacAnteriores')??0,salaryPaid:readMoney('salarioPagado')??0,sacPaid:readMoney('sacPagado')??0,other:readMoney('otros')??0,otherNonRem:readMoney('otrosNoRem')??0};
+    }
+    function display(v,r){
+      const set=(id,value)=>$(id).textContent=value;
+      for(const [id,value] of Object.entries({rTotal:r.gross,rDias:r.salaryDue,rSac:r.sacDue,rVacaciones:r.vac,rVacPrev:r.vacPrev,rOtros:v.other,rOtrosNoRem:v.otherNonRem,rDescuentos:r.deductions,rNeto:r.net,rSacVac:r.sacVac,rTotalConSacVac:r.grossWithSacVac}))set(id,money.format(value));
+      $('filaOtros').hidden=!v.other;$('filaOtrosNoRem').hidden=!v.otherNonRem;$('filaVacPrev').hidden=!v.previous;$('sacVacBox').hidden=!r.sacVac;
+      set('rPeriodo',datefmt.format(parseDate(v.start))+' al '+datefmt.format(parseDate(v.end))+' · '+r.duration+' días corridos de relación laboral');
+      set('detalleDias',(r.mp.full?'Mes completo':r.mp.n+' días corridos del mes')+(v.salaryPaid?' · descontado lo ya abonado':'') );
+      set('detalleSac',r.sem.worked+' de '+r.sem.length+' días del semestre'+(v.sacPaid?' · descontado lo ya abonado':''));
+      set('detalleVac',num.format(r.pending)+' días pendientes · '+r.annual+' días anuales'+(v.used?' · '+num.format(v.used)+' ya gozados':''));
+      const notes=[];
+      if($('cambioSueldo').value!=='no'&&(v.best===null||v.accrued===null))notes.push('No se informaron todos los datos salariales del semestre: los faltantes se estimaron con el último sueldo.');
+      if($('vacacionEstado').value==='unknown')notes.push('No se descontaron vacaciones gozadas porque no se informaron.');
+      if(v.used>r.earned)notes.push('Los días de vacaciones informados superan los proporcionales; se computó cero por el año de egreso, sin generar deuda.');
+      if(v.salaryPaid>r.mp.amount||v.sacPaid>r.sacGross)notes.push('Algún pago informado supera el rubro calculado; el saldo se limitó a cero, sin compensarlo con otros conceptos.');
+      if(v.previous)notes.push('Los días de años anteriores se valoraron con la base actual; su procedencia debe revisarse.');
+      if(v.annual!==null)notes.push('Se aplicó la cantidad anual de vacaciones indicada manualmente.');
+      if(parseDate(v.end)>new Date())notes.push('La fecha de egreso es futura; el resultado es una proyección.');
+      $('rAdvertencias').hidden=!notes.length;set('rAdvertencias',notes.join(' '));
+      set('rMetodologia',[
+        'Sueldo: '+money.format(v.salary)+' / 30 × días del mes pendientes de liquidar (mes completo = sueldo completo; máximo un sueldo mensual). Bruto devengado: '+money.format(r.mp.amount)+'. Pagos informados: '+money.format(v.salaryPaid)+'.',
+        'Aguinaldo (art. 123 LCT): '+money.format(r.accrued)+' / 12 = '+money.format(r.sac123)+(v.accrued===null?' (remuneraciones estimadas)':'')+'.',
+        'Aguinaldo (Ley 23.041): '+money.format(r.best)+' / 2 × '+r.sem.worked+' / '+r.sem.length+' = '+money.format(r.sac23041)+'. Se toma el mayor como criterio orientativo y se resta lo ya abonado.',
+        'Vacaciones (arts. 150, 155 y 156 LCT): '+r.annual+' × '+r.yWorked+' / '+r.yLength+' = '+num.format(r.earned)+' días. Pendientes: '+num.format(r.pending)+' días × '+money.format(r.vacBase/25)+'.',
+        'Aportes estimados: '+money.format(r.remunerative)+' × 17%. El SAC sobre vacaciones se informa aparte por existir criterios jurisprudenciales diferentes.'
+      ].join('\n\n'));
+      result.style.display='block';result.focus({preventScroll:true});result.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      $('copiar').dataset.summary=['Liquidación final por renuncia – estimación orientativa', $('rPeriodo').textContent,'Sueldo pendiente: '+money.format(r.salaryDue),'SAC pendiente: '+money.format(r.sacDue),'Vacaciones proporcionales: '+money.format(r.vac),'Vacaciones anteriores: '+money.format(r.vacPrev),'Otros importes: '+money.format(v.other+v.otherNonRem),'Total bruto: '+money.format(r.gross),'Neto aproximado: '+money.format(r.net),'SAC sobre vacaciones (adicional discutido): '+money.format(r.sacVac),'José & Vasquez Abogados'].join('\n');
+    }
+    form.addEventListener('submit',e=>{e.preventDefault();hideResult();try{const v=inputs();const r=calculate(v);display(v,r);track('calculator_complete');}catch(err){error.textContent=err.message;error.style.display='block';}});
+    form.addEventListener('input',()=>{sync();hideResult();});
+    form.addEventListener('change',()=>{sync();hideResult();});
+    $('limpiar').addEventListener('click',()=>{form.reset();$('avanzado').open=false;sync();hideResult();$('fechaIngreso').focus();});
+    $('consultaRenuncia').addEventListener('click',()=>track('calculator_whatsapp_click'));
+    $('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copiar').dataset.summary);$('copiaEstado').textContent='Resultado copiado.';}catch(e){$('copiaEstado').textContent='No se pudo copiar automáticamente. Podés seleccionar y copiar el resultado.';}});
+    $('year').textContent=new Date().getFullYear();sync();
+  })();
   </script>
 </body>
 </html>
